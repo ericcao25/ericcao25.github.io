@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eric Cao</title>
+<meta name="description" content="Eric Cao: CS and Applied Math graduate from UC Irvine working on ML systems.">
+<style>
+  :root {
+    --bg: #fdfdfc;
+    --text: #1d1d1f;
+    --muted: #5f6368;
+    --rule: #e4e4e2;
+    --accent: #1f5fbf;
+    --tag-bg: #f1f2f0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141416;
+      --text: #ececec;
+      --muted: #a0a3a8;
+      --rule: #2c2c30;
+      --accent: #7fb0ff;
+      --tag-bg: #222226;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
+  }
+  h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .subtitle { color: var(--muted); margin: 0 0 16px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 8px; padding: 0; list-style: none; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h2 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  p { margin: 0 0 12px; }
+  .item { margin: 0 0 28px; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .item h3 { font-size: 1.05rem; margin: 0; }
+  .item .meta { color: var(--muted); font-size: 0.9rem; }
+  .item p { margin: 6px 0 8px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .tags li { background: var(--tag-bg); border-radius: 4px; padding: 1px 8px; font-size: 0.8rem; color: var(--muted); }
+  ul.plain { margin: 0; padding-left: 18px; }
+  ul.plain li { margin-bottom: 4px; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <h1>Eric Cao</h1>
+    <p class="subtitle">B.S. Computer Science (Intelligent Systems) and B.S. Applied Mathematics (Data Science), UC Irvine</p>
+    <ul class="links">
+      <li><a href="mailto:ericcao2525@gmail.com">Email</a></li>
+      <li><a href="https://github.com/ericcao25" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/ericcao25" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="cv.pdf" target="_blank">CV (PDF)</a></li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>About</h2>
+    <p>I graduated from UC Irvine with a double major in Computer Science and Applied Mathematics. Most of my work is in machine learning, and the part I like best is figuring out what is actually limiting a system's performance, whether that's the model or the pipeline around it.</p>
+  </section>
+
+  <section>
+    <h2>Research</h2>
+    <div class="item">
+      <div class="item-head">
+        <h3>Networking, Systems, and AI Lab (NetSAIL)</h3>
+        <span class="meta">UC Irvine</span>
+      </div>
+      <p>We trained a small model to predict which part of a larger LLM's KV cache matters, so full attention only runs on that subset. I built the training data side: generating synthetic questions over 14 LEval datasets with Llama 3.1 70B, designing the train/test splits, and adapting the existing code to the new file layout. The synthetic questions doubled the training split and modestly improved the small model's prediction accuracy on Llama 3.1. I also tested whether the approach carried over to Gemma 4, whose mix of sliding-window and global attention layers broke the training code's assumption of uniform layers.</p>
+      <ul class="tags"><li>PyTorch</li><li>LLM inference</li><li>KV cache</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+
+    <div class="item">
+      <div class="item-head">
+        <h3><a href="https://github.com/ericcao25/language-id-service" target="_blank" rel="noopener noreferrer">Spoken Language Identification Service</a></h3>
+      </div>
+      <p>A deployed service that identifies the language of an audio clip using 7 region-specific wav2vec2 models fine-tuned on Google FLEURS (about 94.6% top accuracy) and quantized to int8. It started as a CS 172B project where I built FNN, CNN, LSTM, and wav2vec2 models from scratch. I later served it with FastAPI on Cloud Run, moved model checkpoints out of the Docker image into a mounted GCS bucket, and added MCP support and a GitHub Actions CI/CD pipeline.</p>
+      <ul class="tags"><li>wav2vec2</li><li>FastAPI</li><li>GCP Cloud Run</li><li>Docker</li><li>MCP</li></ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <h3>Retail Data Extraction Pipeline</h3>
+        <span class="meta">UCI capstone, sponsored by Wayvia</span>
+      </div>
+      <p>A pipeline that pulls product data from receipt and shelf images. When our LLM approach kept returning hallucinated product identifiers, I proposed combining it with the team's other methods (OCR, reverse image search, manual review) into a fallback pipeline. I defined the shared output format so everyone could build their method independently, merged the stages, and found and added a Kroger API UPC lookup. I was team lead and the main contact with the sponsor.</p>
+      <ul class="tags"><li>FastAPI</li><li>Gemini API</li><li>EasyOCR</li><li>Firebase</li><li>GCS</li></ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <h3><a href="https://github.com/ericcao25/bayesian-skill-estimation-starcraft" target="_blank" rel="noopener noreferrer">Bradley-Terry Skill Model for StarCraft</a></h3>
+      </div>
+      <p>A Bayesian Bradley-Terry model of player skill from StarCraft match results, comparing stochastic variational inference in Pyro against MCMC with NUTS in NumPyro.</p>
+      <ul class="tags"><li>Pyro</li><li>NumPyro</li><li>Bayesian inference</li></ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <h3><a href="https://github.com/ericcao25/rl-stock-trading" target="_blank" rel="noopener noreferrer">RL Stock Trading Agent</a></h3>
+      </div>
+      <p>A PPO trading agent in a custom Gymnasium environment, using hierarchical agglomerative clustering to group stocks and HuggingFace models for tweet sentiment as an input signal.</p>
+      <ul class="tags"><li>Stable Baselines3</li><li>Gymnasium</li><li>HuggingFace</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Teaching & Leadership</h2>
+    <ul class="plain">
+      <li>Learning Assistant, ICS 51 (Introductory Computer Organization), Fall 2025</li>
+      <li>Learning Assistant, ICS 53 (Principles in System Design), Winter 2026</li>
+      <li>Intern Coordinator and Marketing Coordinator, Undergraduate Math Committee</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Honors</h2>
+    <ul class="plain">
+      <li>Regents' Scholarship, UC Irvine</li>
+      <li>Dean's Honor List, every quarter</li>
+      <li>Teamsters Local 1932 Academic Scholarship</li>
+    </ul>
+  </section>
+
+  <footer>Last updated December 2026</footer>
+
+</main>
+</body>
+</html>
